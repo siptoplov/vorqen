@@ -81,11 +81,11 @@ body {
 html.is-loading {
   overflow: hidden;
 }
-@media (hover: hover) and (pointer: fine) {
-  html.has-cursor,
-  html.has-cursor * {
-    cursor: none !important;
-  }
+/* the system cursor is the cursor (smoke trails it); Tailwind 4 resets
+   buttons to the arrow, so give clickable things the hand back */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
 }
 
 /* ------------------------------------------------------------ layout --- */
@@ -222,6 +222,47 @@ html.is-loading {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+}
+
+/* Service cards: the copy sits on frosted, darkened glass so it never
+   fights a bright photo. --s0 is where the glass begins, --s1 where it is
+   fully frosted, --s2 where the shade is nearly black. The copy takes a
+   larger share of a small card, so the glass starts higher there. */
+.card-glass {
+  --s0: 14%;
+  --s1: 36%;
+  --s2: 58%;
+}
+@media (min-width: 640px) {
+  .card-glass {
+    --s0: 24%;
+    --s1: 46%;
+    --s2: 68%;
+  }
+}
+@media (min-width: 1024px) {
+  .card-glass {
+    --s0: 28%;
+    --s1: 50%;
+    --s2: 72%;
+  }
+}
+.card-glass > .card-blur,
+.card-glass > .card-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.card-glass > .card-blur {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(180deg, transparent var(--s0), #000 var(--s1));
+  mask-image: linear-gradient(180deg, transparent var(--s0), #000 var(--s1));
+}
+.card-glass > .card-shade {
+  background:
+    linear-gradient(180deg, rgb(5 5 6 / 0.55) 0%, transparent 22%),
+    linear-gradient(180deg, transparent var(--s0), rgb(5 5 6 / 0.58) var(--s1), rgb(5 5 6 / 0.9) var(--s2), #050506 100%);
 }
 
 /* Diagonal light sweep across cards & buttons on hover */
@@ -547,18 +588,4 @@ html.js [data-split] {
 }
 .vanta.vanta-on {
   opacity: var(--vanta-o, 1) !important;
-}
-
-/* waterfall strips pouring down (WaterfallFx), paused off screen */
-.fall-strip {
-  animation: fall-pour 1.5s linear infinite;
-  animation-play-state: paused;
-  will-change: transform;
-}
-.falls-on .fall-strip {
-  animation-play-state: running;
-}
-@keyframes fall-pour {
-  from { transform: translate3d(0, -50%, 0); }
-  to { transform: translate3d(0, 0, 0); }
 }

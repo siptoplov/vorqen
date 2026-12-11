@@ -6,14 +6,19 @@ import { kinetic } from "@/lib/content";
 import { prefersReducedMotion } from "@/lib/device";
 import { CinematicStill } from "@/components/ui/CinematicStill";
 import { Clouds } from "@/components/ui/Clouds";
-import { WaterfallFx } from "./WaterfallFx";
+import { LoopVideo, type FreezeRegion, type VideoSource } from "@/components/ui/LoopVideo";
 
 const FALLS_FOCUS: [number, number] = [0.74, 0.5];
+/** waterfall-hd.jpg brought to life (Higgsfield, Seedance 2.5, 1920×1080, 10 s, 1.6 MB): starts and ends on the still, so it loops seamlessly */
+const FALLS_VIDEO: VideoSource[] = [{ src: "/media/waterfall-loop.mp4", type: "video/mp4" }];
+/** the model added a little fountain mid-lake (3–8 s) that nothing in the scene causes; hold that patch of water still */
+const FALLS_FREEZE: FreezeRegion[] = [{ x: 0.497, y: 0.863, rx: 0.172, ry: 0.07 }];
 
 /**
- * Three statements over the moonlit waterfall. The falls pour (glints
- * running down the water, the pool glimmering), spray drifts off the pool,
- * and the frame drifts closer as you scroll; each line's letters flip up as
+ * Three statements over the moonlit waterfall. The falls pour and the lake
+ * answers: foam where the water lands, ripples spreading, the moonlit
+ * reflection trembling (a looped video over the still). Spray drifts off the
+ * pool, and the frame drifts closer as you scroll; each line's letters flip up as
  * it scrolls into view. The copy sits light on the dark left half.
  */
 export function Kinetic() {
@@ -48,9 +53,9 @@ export function Kinetic() {
     <section ref={section} id="statement" aria-label="We build, we automate, we scale" className="relative z-10 h-[120svh] min-h-[720px] overflow-hidden bg-ink-0">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div data-falls className="absolute inset-0 origin-[74%_50%] will-change-transform">
-          {/* the falls pour (fast glints down the water), the pool glimmers */}
-          <CinematicStill name="waterfall" focus={FALLS_FOCUS} glints={["flow"]} fxTop={0.28} fxLeftLg={0.45} flowSeconds={0.7}>
-            <WaterfallFx focus={FALLS_FOCUS} />
+          {/* the falls pour and the lake answers them; the still is the poster */}
+          <CinematicStill name="waterfall" focus={FALLS_FOCUS}>
+            <LoopVideo sources={FALLS_VIDEO} focus={FALLS_FOCUS} freeze={FALLS_FREEZE} />
           </CinematicStill>
         </div>
         {/* spray drifting off the pool */}

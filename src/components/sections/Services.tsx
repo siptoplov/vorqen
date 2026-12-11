@@ -75,13 +75,15 @@ export function Services() {
                   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
                 }}
               >
-                <div data-mask className="absolute inset-0 overflow-hidden rounded-[22px] border border-white/[0.08] bg-ink-2">
+                <div data-mask className="card-glass absolute inset-0 overflow-hidden rounded-[22px] border border-white/[0.08] bg-ink-2">
                   <div data-img className="absolute inset-0 will-change-transform">
                     <div className="absolute inset-0 transition-transform duration-[1600ms] ease-[var(--ease-expo)] group-hover:scale-[1.05]">
                       <Image src={s.image} alt={s.title} fill loading="eager" sizes="(min-width:640px) 50vw, 100vw" quality={90} fetchPriority="low" className="object-cover" />
                     </div>
                   </div>
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,6,0.5)_0%,transparent_26%,transparent_44%,rgba(5,5,6,0.85)_74%,#050506_100%)]" />
+                  {/* frosted, darkened glass under the copy (see .card-glass) */}
+                  <div aria-hidden className="card-blur" />
+                  <div aria-hidden className="card-shade" />
                   <div className="sweep absolute inset-0" />
                   {/* one pass of light as the card arrives */}
                   <div data-arrive aria-hidden className="absolute -inset-y-1/4 left-0 w-full -translate-x-[130%] will-change-transform bg-[linear-gradient(105deg,transparent_35%,rgba(255,255,255,0.14)_50%,transparent_65%)]" />
@@ -105,8 +107,8 @@ export function Services() {
                     <span aria-hidden className="chrome-text block font-[family-name:var(--font-display)] text-[clamp(56px,5.4vw,96px)] leading-none opacity-40">
                       {s.n}
                     </span>
-                    <h3 className="mt-5 max-w-[18ch] text-[clamp(24px,2.2vw,36px)] font-light leading-[1.1] tracking-[-0.02em]">{s.title}</h3>
-                    <p className="mt-4 max-w-[36ch] text-[15px] leading-[1.55] text-fg-2">{s.text}</p>
+                    <h3 className="mt-5 max-w-[18ch] text-[clamp(24px,2.2vw,36px)] font-light leading-[1.1] tracking-[-0.02em] [text-shadow:0_1px_18px_rgba(5,5,6,0.7)]">{s.title}</h3>
+                    <p className="mt-4 max-w-[36ch] text-[15px] leading-[1.55] text-fg/80 [text-shadow:0_1px_12px_rgba(5,5,6,0.8)]">{s.text}</p>
                     <div className="hairline my-6" />
                     <div className="flex items-center justify-between gap-4">
                       <ul className="flex flex-wrap gap-x-4 gap-y-2">
