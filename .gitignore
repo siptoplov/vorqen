@@ -6,3 +6,6 @@ next-env.d.ts
 .env*.local
 .netlify
 .claude
+
+# VORQEN INDEX local store
+.data

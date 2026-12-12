@@ -11,15 +11,22 @@ if (typeof window !== "undefined" && !registered) {
   registered = true;
 }
 
+/** Phones and tablets: the page scrolls on the compositor, ahead of any script. */
+export function touchScroll(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+}
+
 /**
  * Scrub setting for scroll-linked motion. Desktops ease it a touch behind
- * the scroll, which reads as smooth under a stepping mouse wheel; touch
- * screens follow the finger exactly (their momentum is already smooth, and
- * an extra catch-up loop there only costs frames).
+ * the scroll, which reads as smooth under a stepping mouse wheel. On touch
+ * screens (iOS Safari, in-app browsers) the page scrolls off the main thread
+ * and scroll-tied transforms trail behind the finger, so the picture wobbles;
+ * there each effect instead plays once, on time, as its section comes in.
  */
-export function scrub(): true | number {
+export function scrub(): boolean | number {
   if (typeof window === "undefined") return true;
-  return window.matchMedia("(pointer: coarse), (max-width: 1023px)").matches ? true : 0.6;
+  if (touchScroll()) return false;
+  return window.matchMedia("(max-width: 1023px)").matches ? true : 0.6;
 }
 
 /** Mirrors --ease-expo: cubic-bezier(0.16, 1, 0.3, 1) */

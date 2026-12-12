@@ -10,7 +10,7 @@ import { CinematicStill } from "@/components/ui/CinematicStill";
 import { Clouds } from "@/components/ui/Clouds";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { useRevealGroup } from "@/components/ui/Reveal";
-import { IconArrow, IconArrowUpRight, IconMail, IconTelegram, IconWhatsApp } from "@/components/ui/Icons";
+import { IconArrow, IconArrowUpRight, IconMail, IconTelegram } from "@/components/ui/Icons";
 
 type Errors = Partial<Record<"name" | "contact" | "message", string>>;
 
@@ -25,8 +25,7 @@ function validate(data: { name: string; contact: string; message: string }): Err
 }
 
 const channels = [
-  { href: site.telegram, label: "Telegram", handle: "@vorqen", Icon: IconTelegram },
-  { href: site.whatsapp, label: "WhatsApp", handle: "Написать", Icon: IconWhatsApp },
+  { href: site.telegram, label: "Telegram", handle: "@itvorqen", Icon: IconTelegram },
   { href: `mailto:${site.email}`, label: "Email", handle: site.email, Icon: IconMail },
 ];
 
@@ -37,6 +36,13 @@ export function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [flash, setFlash] = useState(0);
   useRevealGroup(section, { stagger: 0.08 });
+
+  // a brief handed over from VORQEN INDEX (/?brief=…#contact) pre-fills the task
+  useEffect(() => {
+    const brief = new URLSearchParams(window.location.search).get("brief");
+    const field = section.current?.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (brief && field && !field.value) field.value = brief.slice(0, 2000);
+  }, []);
 
   // dawn breaks as the valley scrolls in
   useEffect(() => {

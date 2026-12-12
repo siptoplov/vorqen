@@ -8,10 +8,9 @@ export const site = {
   tagline: ["BUILD", "AUTOMATE", "SCALE"] as const,
   url: "https://vorqen.com",
   description:
-    "VORQEN — создаём цифровые продукты и бизнесы под ключ: сайты и приложения, AI-агенты и автоматизация, интеграции и CRM. От идеи до масштабирования.",
-  email: "hello@vorqen.com",
-  telegram: "https://t.me/vorqen",
-  whatsapp: "https://wa.me/00000000000",
+    "VORQEN — создаём цифровые продукты и бизнес-решения: сайты и приложения, AI-агенты и автоматизация, интеграции и CRM. От идеи до масштабирования.",
+  email: "itvorqen@gmail.com",
+  telegram: "https://t.me/itvorqen",
   year: 2026,
 };
 
@@ -20,10 +19,11 @@ export const nav = [
   { href: "#process", label: "Процесс" },
   { href: "#why", label: "Почему мы" },
   { href: "#contact", label: "Контакты" },
+  { href: "/index", label: "Index" },
 ] as const;
 
 export const hero = {
-  title: "Мы создаём цифровые продукты и бизнесы под ключ.",
+  title: "Мы создаём цифровые продукты и бизнес-решения.",
   sub: "От идеи до масштабирования.",
   ctaPrimary: "Обсудить проект",
   ctaSecondary: "Наши услуги",
@@ -53,7 +53,7 @@ export const services: { n: string; icon: ServiceIcon; image: string; title: str
     n: "03",
     icon: "chart",
     image: "/media/svc-biz.jpg",
-    title: "Бизнес под ключ",
+    title: "Бизнес-решения",
     text: "Анализ, стратегия, маркетинг, продукт, команда, запуск.",
     tags: ["Strategy", "Marketing", "Product", "Launch"],
   },

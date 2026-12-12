@@ -80,9 +80,10 @@ export function CinematicStill({
         alt=""
         fill
         priority={priority}
-        loading={priority ? undefined : "eager"}
+        // below the first screen the browser fetches each still as it comes near, not all at once
+        loading={priority ? undefined : "lazy"}
         sizes={sizes}
-        quality={90}
+        quality={priority ? 85 : 80}
         // the first screen goes first; the rest queue up behind it
         fetchPriority={priority ? "high" : "low"}
         placeholder={STILL_PLACEHOLDER[name] ? "blur" : "empty"}

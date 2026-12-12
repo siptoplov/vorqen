@@ -6,7 +6,6 @@ import { useSmoothScroll } from "@/components/providers/SmoothScroll";
 
 const socials = [
   { href: site.telegram, label: "Telegram" },
-  { href: site.whatsapp, label: "WhatsApp" },
   { href: `mailto:${site.email}`, label: "Email" },
 ];
 
@@ -30,6 +29,7 @@ export function Footer() {
                 <a
                   href={n.href}
                   onClick={(e) => {
+                    if (!n.href.startsWith("#")) return;
                     e.preventDefault();
                     scrollTo(n.href);
                   }}

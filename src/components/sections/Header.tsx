@@ -37,6 +37,7 @@ export function Header() {
   }, [open]);
 
   const go = (href: string) => (e: React.MouseEvent) => {
+    if (!href.startsWith("#")) return; // a real page (VORQEN INDEX): let the browser navigate
     e.preventDefault();
     setOpen(false);
     scrollTo(href, { offset: href === "#top" ? 0 : -20 });

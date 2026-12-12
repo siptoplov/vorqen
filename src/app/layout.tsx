@@ -20,7 +20,7 @@ const michroma = Michroma({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "VORQEN — цифровые продукты и AI-автоматизация бизнеса под ключ",
+    default: "VORQEN — цифровые продукты, бизнес-решения и AI-автоматизация",
     template: "%s · VORQEN",
   },
   description: site.description,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     "автоматизация бизнеса",
     "чат-боты",
     "интеграции CRM",
-    "бизнес под ключ",
+    "бизнес-решения",
     "VORQEN",
   ],
   alternates: { canonical: "/" },
@@ -41,12 +41,12 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: "VORQEN",
     title: "VORQEN — BUILD / AUTOMATE / SCALE",
-    description: "Мы создаём цифровые продукты и бизнесы под ключ. От идеи до масштабирования.",
+    description: "Мы создаём цифровые продукты и бизнес-решения. От идеи до масштабирования.",
   },
   twitter: {
     card: "summary_large_image",
     title: "VORQEN — BUILD / AUTOMATE / SCALE",
-    description: "Мы создаём цифровые продукты и бизнесы под ключ. От идеи до масштабирования.",
+    description: "Мы создаём цифровые продукты и бизнес-решения. От идеи до масштабирования.",
   },
   robots: { index: true, follow: true },
 };

@@ -589,3 +589,83 @@ html.js [data-split] {
 .vanta.vanta-on {
   opacity: var(--vanta-o, 1) !important;
 }
+
+/* ===================================================== VORQEN INDEX ---
+   The analytics platform at /index: denser, quieter, data first. */
+.vx-label {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  line-height: 1.2;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+}
+.vx-num {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.vx-link {
+  color: var(--color-fg-2);
+  transition: color 0.3s;
+}
+.vx-link:hover {
+  color: var(--color-fg);
+}
+.vx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.vx-table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--color-fg-3);
+  font-size: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+.vx-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: middle;
+}
+.vx-table tbody tr {
+  transition: background-color 0.25s;
+}
+.vx-table tbody tr:hover {
+  background: rgb(255 255 255 / 0.025);
+}
+.vx-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vx-input {
+  width: 100%;
+  background: transparent;
+  color: var(--color-fg);
+  outline: none;
+}
+.vx-input::placeholder {
+  color: var(--color-fg-3);
+}
+.vx-grid-bg {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
+}
+@keyframes vx-scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.vx-scan {
+  animation: vx-scan 1.4s var(--ease-soft) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-scan { animation: none; }
+}

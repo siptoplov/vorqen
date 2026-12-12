@@ -38,7 +38,7 @@ export function Services() {
       {/* faceted glass with converging beams, drifting slowly behind */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[90vh] opacity-60">
         <div data-bg className="absolute inset-0 will-change-transform">
-          <Image src="/media/beams.jpg" alt="" fill loading="eager" sizes="(max-aspect-ratio: 16/9) 160vh, 100vw" quality={75} className="object-cover" />
+          <Image src="/media/beams.jpg" alt="" fill loading="lazy" sizes="(max-aspect-ratio: 16/9) 160vh, 100vw" quality={75} className="object-cover" />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,6,0.4),#050506_95%)]" />
       </div>
@@ -78,7 +78,7 @@ export function Services() {
                 <div data-mask className="card-glass absolute inset-0 overflow-hidden rounded-[22px] border border-white/[0.08] bg-ink-2">
                   <div data-img className="absolute inset-0 will-change-transform">
                     <div className="absolute inset-0 transition-transform duration-[1600ms] ease-[var(--ease-expo)] group-hover:scale-[1.05]">
-                      <Image src={s.image} alt={s.title} fill loading="eager" sizes="(min-width:640px) 50vw, 100vw" quality={90} fetchPriority="low" className="object-cover" />
+                      <Image src={s.image} alt={s.title} fill loading="lazy" sizes="(min-width:640px) 50vw, 100vw" quality={80} fetchPriority="low" className="object-cover" />
                     </div>
                   </div>
                   {/* frosted, darkened glass under the copy (see .card-glass) */}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap, scrub } from "@/lib/gsap";
+import { gsap, scrub, touchScroll } from "@/lib/gsap";
 import { hero } from "@/lib/content";
 import { prefersReducedMotion, useInView } from "@/lib/device";
 import { onIntroDone } from "@/lib/scroll-store";
@@ -47,7 +47,8 @@ export function Hero() {
   // darker as it goes, and the copy lifts away a little faster
   useEffect(() => {
     const el = section.current;
-    if (!el || prefersReducedMotion()) return;
+    // on touch screens the hero simply scrolls away (a scroll-tied fade there trails the finger)
+    if (!el || prefersReducedMotion() || touchScroll()) return;
     const ctx = gsap.context(() => {
       const leave = { trigger: el, start: "top top", end: "bottom top", scrub: scrub() };
       gsap.to("[data-hero-depth]", { scale: 1.16, yPercent: 8, ease: "none", scrollTrigger: leave });
@@ -131,7 +132,7 @@ export function Hero() {
               {hero.title}
             </h1>
             <p className="t-body mt-3 max-lg:text-[14px] lg:mt-5">{hero.sub}</p>
-            <div className="mt-6 flex items-center justify-center gap-2.5 lg:mt-10 lg:justify-start lg:gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:mt-10 lg:justify-start lg:gap-3">
               <Magnetic>
                 <a
                   href="#contact"
@@ -139,7 +140,7 @@ export function Hero() {
                     e.preventDefault();
                     scrollTo("#contact");
                   }}
-                  className="btn btn-chrome sweep max-lg:!h-12 max-lg:!px-5 max-lg:!text-[14px]"
+                  className="btn btn-chrome sweep max-lg:!h-12 max-lg:!px-5 max-lg:!text-[14px] max-[380px]:!h-11 max-[380px]:!px-4 max-[380px]:!text-[13px]"
                 >
                   {hero.ctaPrimary}
                   <IconArrow size={18} className="arrow" />
@@ -152,7 +153,7 @@ export function Hero() {
                     e.preventDefault();
                     scrollTo("#services");
                   }}
-                  className="btn btn-ghost sweep max-lg:!h-12 max-lg:!px-5 max-lg:!text-[14px]"
+                  className="btn btn-ghost sweep max-lg:!h-12 max-lg:!px-5 max-lg:!text-[14px] max-[380px]:!h-11 max-[380px]:!px-4 max-[380px]:!text-[13px]"
                 >
                   {hero.ctaSecondary}
                 </a>

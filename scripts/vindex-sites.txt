@@ -1,0 +1,314 @@
+# VORQEN INDEX launch catalog — well-known products across countries and industries.
+# Format: domain [industry] [country]. Industry/country here are editorial and override the
+# automatic classification for the launch catalog; analyses by visitors are classified automatically.
+# Sites that block bots or render nothing without JavaScript are left out of the seed.
+
+# fintech & payments
+stripe.com fintech US
+paypal.com fintech US
+revolut.com fintech GB
+wise.com fintech GB
+klarna.com fintech SE
+adyen.com fintech NL
+monzo.com fintech GB
+n26.com fintech DE
+tbank.ru fintech
+alfabank.ru fintech
+sber.ru fintech
+vtb.ru fintech
+kaspi.kz fintech KZ
+coinbase.com fintech US
+robinhood.com fintech US
+plaid.com fintech US
+# saas & software
+github.com saas US
+gitlab.com saas US
+notion.so saas US
+figma.com saas US
+linear.app saas US
+vercel.com saas US
+netlify.com saas US
+slack.com saas US
+atlassian.com saas US
+asana.com saas US
+airtable.com saas US
+miro.com saas US
+canva.com saas AU
+dropbox.com saas US
+zoom.us saas US
+hubspot.com saas US
+salesforce.com saas US
+shopify.com saas CA
+webflow.com saas US
+tilda.cc saas RU
+amocrm.ru saas
+bitrix24.ru saas
+yandex.cloud saas RU
+mailchimp.com saas US
+intercom.com saas US
+zapier.com saas US
+openai.com saas US
+anthropic.com saas US
+# e-commerce & marketplaces
+amazon.com marketplace US
+ebay.com marketplace US
+etsy.com marketplace US
+aliexpress.com marketplace CN
+wildberries.ru marketplace
+ozon.ru marketplace
+avito.ru marketplace
+lamoda.ru ecommerce
+mvideo.ru ecommerce
+dns-shop.ru ecommerce
+ikea.com ecommerce SE
+zara.com ecommerce ES
+hm.com ecommerce SE
+asos.com ecommerce GB
+zalando.de marketplace DE
+otto.de marketplace DE
+allegro.pl marketplace PL
+rakuten.co.jp marketplace JP
+mercadolibre.com marketplace AR
+apple.com ecommerce US
+nike.com ecommerce US
+adidas.com ecommerce DE
+lego.com ecommerce DK
+sephora.com ecommerce US
+goldapple.ru ecommerce
+# media & news
+bbc.com media GB
+theguardian.com media GB
+nytimes.com media US
+reuters.com media GB
+bloomberg.com media US
+theverge.com media US
+techcrunch.com media US
+wired.com media US
+rbc.ru media
+kommersant.ru media
+vc.ru media
+habr.com media RU
+meduza.io media LV
+spiegel.de media DE
+lemonde.fr media FR
+medium.com media US
+# travel
+booking.com travel NL
+airbnb.com travel US
+expedia.com travel US
+tripadvisor.com travel US
+skyscanner.net travel GB
+aviasales.ru travel
+tutu.ru travel
+ostrovok.ru travel
+uber.com auto US
+# food
+doordash.com food US
+deliveroo.co.uk food GB
+eda.yandex.ru food
+dodopizza.ru food
+mcdonalds.com food US
+starbucks.com food US
+# education
+coursera.org education US
+udemy.com education US
+duolingo.com education US
+khanacademy.org education US
+skyeng.ru education
+netology.ru education
+skillbox.ru education
+# health
+mayoclinic.org health US
+webmd.com health US
+zocdoc.com health US
+sberhealth.ru health
+# real estate & auto
+zillow.com realestate US
+rightmove.co.uk realestate GB
+cian.ru realestate
+domclick.ru realestate
+auto.ru auto
+drom.ru auto
+tesla.com auto US
+bmw.com auto DE
+mercedes-benz.com auto DE
+# events & entertainment
+ticketmaster.com events US
+eventbrite.com events US
+afisha.ru events
+kassir.ru events
+netflix.com events US
+spotify.com events SE
+kinopoisk.ru events
+twitch.tv gaming US
+steampowered.com gaming US
+epicgames.com gaming US
+# social & community
+reddit.com social US
+pinterest.com social US
+linkedin.com social US
+vk.com social RU
+discord.com social US
+telegram.org social AE
+x.com social US
+instagram.com social US
+# jobs
+indeed.com jobs US
+glassdoor.com jobs US
+hh.ru jobs
+superjob.ru jobs
+# telecom & logistics
+mts.ru telecom
+megafon.ru telecom
+beeline.ru telecom
+dhl.com logistics DE
+fedex.com logistics US
+cdek.ru logistics
+pochta.ru logistics
+# government & public
+gosuslugi.ru gov
+gov.uk gov GB
+usa.gov gov US
+# agencies & studios
+ideo.com agency US
+pentagram.com agency GB
+artlebedev.ru agency
+redmadrobot.ru agency
+# --- second wave
+# developer & data platforms
+supabase.com saas US
+posthog.com saas US
+sentry.io saas US
+cloudflare.com saas US
+digitalocean.com saas US
+heroku.com saas US
+twilio.com saas US
+mixpanel.com saas US
+amplitude.com saas US
+hotjar.com saas MT
+typeform.com saas ES
+calendly.com saas US
+loom.com saas US
+clickup.com saas US
+monday.com saas IL
+trello.com saas US
+basecamp.com saas US
+todoist.com saas US
+framer.com saas NL
+wix.com saas IL
+squarespace.com saas US
+wordpress.com saas US
+ghost.org saas SG
+contentful.com saas DE
+sanity.io saas US
+strapi.io saas FR
+algolia.com saas US
+auth0.com saas US
+okta.com saas US
+docker.com saas US
+jetbrains.com saas CZ
+postman.com saas US
+gitbook.com saas FR
+cal.com saas US
+resend.com saas US
+raycast.com saas GB
+1password.com saas CA
+grammarly.com saas US
+deepl.com saas DE
+# AI
+perplexity.ai saas US
+huggingface.co saas US
+replicate.com saas US
+mistral.ai saas FR
+cohere.com saas CA
+elevenlabs.io saas US
+runwayml.com saas US
+midjourney.com saas US
+# russian services
+selectel.ru saas
+timeweb.cloud saas RU
+reg.ru saas
+getcourse.ru saas
+moysklad.ru saas
+kontur.ru saas
+1c.ru saas
+insales.ru saas
+retailcrm.ru saas
+sbis.ru saas
+unisender.com saas RU
+2gis.ru travel
+sravni.ru fintech
+banki.ru fintech
+t-j.ru media
+pikabu.ru social
+dzen.ru media
+lenta.ru media
+ria.ru media
+tass.ru media
+iz.ru media
+forbes.ru media
+stepik.org education RU
+practicum.yandex.ru education
+skypro.ru education
+sportmaster.ru ecommerce
+letu.ru ecommerce
+vkusvill.ru ecommerce
+samokat.ru food
+perekrestok.ru ecommerce
+rzd.ru travel
+aeroflot.ru travel
+s7.ru travel
+pobeda.aero travel RU
+utair.ru travel
+# global media & communities
+cnn.com media US
+washingtonpost.com media US
+ft.com media GB
+economist.com media GB
+forbes.com media US
+axios.com media US
+vox.com media US
+arstechnica.com media US
+engadget.com media US
+smashingmagazine.com media DE
+dev.to social US
+stackoverflow.com social US
+producthunt.com social US
+ycombinator.com fintech US
+wikipedia.org media US
+imdb.com events US
+goodreads.com social US
+quora.com social US
+behance.net social US
+dribbble.com social US
+awwwards.com media ES
+unsplash.com media CA
+# brands & retail
+allbirds.com ecommerce US
+gymshark.com ecommerce GB
+everlane.com ecommerce US
+warbyparker.com ecommerce US
+glossier.com ecommerce US
+bose.com ecommerce US
+samsung.com ecommerce KR
+sony.com ecommerce JP
+dyson.com ecommerce GB
+decathlon.com ecommerce FR
+uniqlo.com ecommerce JP
+muji.com ecommerce JP
+patagonia.com ecommerce US
+bestbuy.com ecommerce US
+target.com ecommerce US
+walmart.com marketplace US
+costco.com ecommerce US
+# travel & mobility
+kayak.com travel US
+agoda.com travel SG
+trip.com travel CN
+hostelworld.com travel IE
+ryanair.com travel IE
+emirates.com travel AE
+lufthansa.com travel DE
+blablacar.com auto FR
+bolt.eu auto EE
+lime.bike auto US
